@@ -1,0 +1,2 @@
+'HalfCorrelation.small_bandwidth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfCorrelation.finite_band_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

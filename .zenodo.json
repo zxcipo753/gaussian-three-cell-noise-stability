@@ -1,0 +1,28 @@
+{
+  "title": "Noise stability of three equal Gaussian cells: certified bounds, angular fragmentation, and a first-moment Bellman barrier",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliation": "The University of Melbourne"
+    }
+  ],
+  "description": "<p>For every dimension at least two and every correlation 0 &lt; rho &lt;= 0.57020, we give a computer-assisted proof that the regular three-sector partition maximizes the Gaussian noise stability of three sets of equal measure. The proof includes 743 interval boxes and a reverse witness at 0.57111 for the three angular comparison bounds. An explicit balanced radial profile defeats separate circular rearrangement near correlation one. The paper derives a joint circle-packing bound and a thin-annulus example. For every positive correlation below one, an admissible Markov diffusion subject to the exact pointwise Gaussian first-moment constraint has payoff above the sector value. At correlation 7/10 the certified excess is greater than 2.74e-8.</p><p><strong>Author contributions and use of AI.</strong> Peiwei Wu and Qian Peng selected the intermediate positive-correlation three-cell problem, directed the investigation of the radial–angular reach, fragmentation and first-moment obstructions, and reviewed parts of the mathematical argument and the exposition. Codex assisted with the derivations, interval verifiers, HJB solvers, Lean 4 lemma checks, literature search and manuscript. Google Gemini assisted with review, figures and typesetting.</p><p><a href=\"https://github.com/zxcipo753/gaussian-three-cell-noise-stability\">Verification repository</a></p>",
+  "publication_date": "2026-12-03",
+  "version": "v1.0.0",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Gaussian noise stability",
+    "Standard Simplex Conjecture",
+    "circular rearrangement",
+    "stochastic control",
+    "interval arithmetic"
+  ],
+  "language": "eng"
+}

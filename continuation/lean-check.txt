@@ -1,0 +1,5 @@
+Lean 4.19.0, local Mathlib environment. Process exit 0.
+'CenteredArc.missing_color_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredArc.missing_color_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredArc.diagonal_forces_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredArc.symmetric_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
