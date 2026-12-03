@@ -2,7 +2,7 @@
 
 Peiwei Wu and Qian Peng · 3 December 2026
 
-[Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+**Version 1.0.0.** [Zenodo archival record](https://doi.org/10.5281/zenodo.24774506) · [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex)
 
 For every dimension at least two and every correlation 0 < rho <= 0.57020, we give a computer-assisted proof that the regular three-sector partition maximizes the Gaussian noise stability of three sets of equal measure. The proof includes 743 interval boxes and a reverse witness at 0.57111 for the three angular comparison bounds. An explicit balanced radial profile defeats separate circular rearrangement near correlation one. The paper derives a joint circle-packing bound and a thin-annulus example. For every positive correlation below one, an admissible Markov diffusion subject to the exact pointwise Gaussian first-moment constraint has payoff above the sector value. At correlation 7/10 the certified excess is greater than 2.74e-8.
 
