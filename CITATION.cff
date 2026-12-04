@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or verification archive, please cite it as below."
+title: "Noise stability of three equal Gaussian cells: certified sector optimality, angular fragmentation, and a first-moment Bellman barrier"
+type: article
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+version: "v1.1.0"
+date-released: "2026-12-05"
+doi: "10.5281/zenodo.24774505"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24774505"
+    description: "Zenodo concept DOI (all versions)"
+url: "https://github.com/zxcipo753/gaussian-three-cell-noise-stability"
+repository-code: "https://github.com/zxcipo753/gaussian-three-cell-noise-stability"
+license: "CC-BY-4.0"
+keywords:
+  - Gaussian noise stability
+  - Standard Simplex Conjecture
+  - circular rearrangement
+  - stochastic control
+  - interval arithmetic

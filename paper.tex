@@ -15,7 +15,7 @@
 \allowdisplaybreaks
 
 \hypersetup{
-  pdftitle={Noise stability of three equal Gaussian cells: certified bounds, angular fragmentation, and a first-moment Bellman barrier},
+  pdftitle={Noise stability of three equal Gaussian cells: certified sector optimality, angular fragmentation, and a first-moment Bellman barrier},
   pdfauthor={Peiwei Wu and Qian Peng}
 }
 
@@ -37,19 +37,19 @@
 \newcommand{\M}{\mathcal{M}}
 \newcommand{\RePart}{\operatorname{Re}}
 
-\title{\textbf{Noise stability of three equal Gaussian cells:\\ certified bounds, angular fragmentation, and a first-moment Bellman barrier}}
-\author{Peiwei Wu \qquad Qian Peng\thanks{The University of Melbourne. Corresponding author. E-mail: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
-\date{3 December 2026}
+\title{\textbf{Noise stability of three equal Gaussian cells:\\ certified sector optimality, angular fragmentation,\\ and a first-moment Bellman barrier}}
+\author{Peiwei Wu\thanks{ORCID: \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.} \qquad Qian Peng\thanks{The University of Melbourne. Corresponding author. E-mail: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}; ORCID: \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}}
+\date{5 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Let $A$ be a partition of $\R^n$ into three sets of equal Gaussian measure. For every $n\ge2$ and $0<\rho\le0.57020$, we give a computer-assisted proof that the regular three-sector partition $\Theta$ maximizes noise stability. Three angular bounds and certified radial operator estimates yield the comparison. A single mean-zero radial function defeats every radius-dependent mixture of these bounds at $\rho=0.57111$.
+Let $A$ be a measurable partition of $\R^n$ ($n \ge 2$) into three sets of equal Gaussian measure. Combining Baernstein's circular rearrangement, three quadratic angular majorants, and certified radial operator bounds, we give a computer-assisted proof that the regular three-sector partition $\Theta$ maximizes noise stability for every $0 < \rho \le 0.57020$. At $\rho = 0.57111$, an explicit mean-zero radial test function defeats every radius-dependent convex mixture of these angular majorants, confining the reach of the quadratic comparison below $0.57111$.
 
-Near correlation one, a balanced radial profile has greater stability than the sectors after each color is separately rearranged into centered arcs. A genuine tiling with the same profile has smaller stability for $\rho$ sufficiently close to one. We quantify the cost of joint tiling by a six-vector semidefinite bound and exhibit a thin annulus on which the realized loss is quadratic in its mass.
+Near correlation one, an explicit balanced radial profile makes the individually centered arc relaxation strictly exceed $S_\rho(\Theta)$ on $0.99997 \le \rho < 1$, whereas a genuine tiling with the same profile falls strictly below $S_\rho(\Theta)$. We quantify joint circle tiling via a sharp connected-source inequality and a six-vector semidefinite moment bound, and exhibit a balanced thin annulus at $\rho = 7/10$ whose realized fragmentation loss is quadratic in its mass while connected-slice and diagonal deficits remain linear.
 
-Finally, we study Gaussian heat flow subject only to the pointwise constraint on achievable first moments. For every $0<\rho<1$ we construct an admissible Markov diffusion whose payoff exceeds $S_\rho(\Theta)$. At $\rho=7/10$ the certified excess exceeds $2.74\times10^{-8}$. Any proof using a supermartingale valid for every such diffusion must therefore impose an additional constraint.
+Finally, relaxing genuine partitions to continuous simplex martingales constrained only by the exact set of achievable Gaussian first-moment matrices, we construct an admissible Markov diffusion whose payoff strictly exceeds $S_\rho(\Theta)$ for every $0 < \rho < 1$. Consequently, no supermartingale proof relying solely on pointwise first moments can close the three-cell conjecture.
 \end{abstract}
 
 \medskip
@@ -65,9 +65,9 @@ Let $X$ and $G$ be independent standard Gaussian random vectors in $\R^n$ with l
 \]
 where $P_\rho$ denotes the Ornstein--Uhlenbeck semigroup. When $k = 2$, Borell's isoperimetric theorem \cite{Borell} proves that parallel half-spaces maximize $S_\rho(A)$ for every $\rho \in (0,1)$ and any prescribed measures. For $k \ge 3$ cells of equal Gaussian measure $1/k$, Isaksson and Mossel \cite{IM} conjectured that $S_\rho(A)$ is maximized by the Voronoi cones of a centered regular simplex (the \emph{Standard Simplex Conjecture}). In the first open case $k = 3$, the conjectured maximizer is the planar partition $\Theta$ into three sectors of opening $2\pi/3$ meeting at the origin, extended cylindrically by $\R^{n-2}$ in higher dimensions.
 
-A major structural step was taken by Heilman and Tarter \cite[Theorem~1.9]{HT}, who established a dimension-reduction theorem showing that for $k = 3$ and $\rho \in (0,1)$, the supremum of $S_\rho(A)$ over balanced partitions of $\R^n$ ($n \ge 2$) is already attained in the plane $\R^2$. Subsequent work combined planar circular rearrangement with angular quadratic bounds to cover explicit positive-correlation intervals, first up to $\rho \le 1/10$ \cite{H23} and, in a recent preprint of Heilman \cite[Appendix~A]{H26}, up to $\rho \le 2/5$. Because the radial comparison must hold simultaneously for all measurable mass profiles, evaluating finitely many planar competitors cannot prove optimality.
+Heilman and Tarter \cite[Theorem~1.9]{HT} reduced the supremum of $S_\rho(A)$ over balanced partitions of $\R^n$ ($n \ge 2$) for $k = 3$ and $\rho \in (0,1)$ to the plane $\R^2$. Subsequent work combined planar circular rearrangement with angular quadratic bounds to cover $\rho \le 1/10$ \cite{H23} and, in a recent preprint of Heilman \cite[Appendix~A]{H26}, $\rho \le 2/5$. Since the radial comparison must hold simultaneously across all measurable mass profiles, evaluating finitely many planar competitors cannot settle optimality.
 
-Our first result gives a proof through $\rho=0.57020$ with publicly reproducible interval certificates.
+Our first main result establishes sector optimality through $\rho = 0.57020$.
 
 \begin{theorem}\label{t:positive}
 For every $n \ge 2$, every measurable partition $A = (A_1, A_2, A_3)$ of $\R^n$ with $\gamma_n(A_1) = \gamma_n(A_2) = \gamma_n(A_3) = 1/3$, and every $0 < \rho \le 0.57020$,
@@ -76,118 +76,85 @@ For every $n \ge 2$, every measurable partition $A = (A_1, A_2, A_3)$ of $\R^n$ 
 \]
 \end{theorem}
 
-The Gaussian-to-discrete transfer of Isaksson and Mossel, using the invariance principle of Mossel, O'Donnell, and Oleszkiewicz \cite{IM,MOO}, gives the corresponding asymptotic plurality bound for balanced three-candidate voting rules with vanishing maximal influence. An earlier record by Fomalhaut \cite{Fom26} announces optimality through $\rho=177/250=0.708$. Theorem~\ref{t:positive} gives an independent proof on the stated smaller interval and supplies the certificates used below.
+By the Gaussian-to-discrete invariance principle \cite{IM,MOO}, Theorem~\ref{t:positive} yields the corresponding asymptotic plurality bound for balanced three-candidate low-influence voting rules. An earlier record by Fomalhaut \cite{Fom26} announces optimality through $\rho = 177/250 = 0.708$; Theorem~\ref{t:positive} supplies an independent proof on $(0, 0.57020]$ together with the certificates analyzed below.
 
-Our proof of Theorem~\ref{t:positive} proceeds via Baernstein's circular rearrangement inequality \cite{B}, which upper-bounds $S_\rho(A)$ by the individually centered arc functional $\U_\rho(p)$ depending only on the radial mass profile $p = (p_1, p_2, p_3)$. We introduce a finite-amplitude band-mixture angular bound tailored to large angular concentration, pair it with the homogeneous angular bound and Heilman's first-mode sharpening \cite[Corollary~A.3]{H26} (reproved in Appendix~\ref{ap:ang} in our normalization), and certify the resulting radial operators over the full weighted Hilbert space across continuous correlation intervals without assuming any numerical bounds from \cite{H26}. On $(0, 1/16]$, an analytic Laguerre trace bound settles all correlations simultaneously; on $[1/16, 0.57020]$, 743 contiguous outward-rounded interval boxes complete the coverage.
+To prove Theorem~\ref{t:positive}, Baernstein's circular rearrangement \cite{B} bounds $S_\rho(A)$ above by the individually centered arc functional $\U_\rho(p)$ of the radial profile $p = (p_1, p_2, p_3)$. We pair a new band-mixture angular bound for large concentration with the homogeneous bound and Heilman's first-mode sharpening \cite[Corollary~A.3]{H26} (proved independently in Appendix~\ref{ap:ang}), and certify the resulting radial operators over the full weighted Hilbert space without assuming any numerical bounds from \cite{H26}. An analytic Laguerre trace bound covers $(0, 1/16]$ uniformly, and $743$ contiguous outward-rounded boxes cover $[1/16, 0.57020]$.
 
-The second half of the paper studies four limitations of the comparison methods:
-\begin{enumerate}
-  \item \emph{Sharp ceiling of the quadratic angular majorants.} Even if one allows arbitrary measurable radius-dependent convex mixtures among all three quadratic angular bounds, a single explicit mean-zero radial test function reverses the quadratic comparison at $\rho = 0.57111$ (Section~\ref{sec:coverage} and Appendix~\ref{ap:reverse}), bracketing the continuous reach $R_*$ of this quadratic scheme to $0.57020 \le R_* < 0.57111$.
-  \item \emph{Failure of color-by-color circular rearrangement near $\rho = 1$.} Passing from a genuine partition to the exact individually centered arc relaxation $\U_\rho(p)$ discards the constraint that all three colors must jointly tile each circle. In Section~\ref{sec:endpoint} (Theorem~\ref{t:endpoint}), an explicit piecewise-smooth balanced radial profile vanishing for one color on a small disk of radius $R = 1/50$ satisfies $\U_\rho(p) > S_\rho(\Theta)$ for every $0.99997 \le \rho < 1$, whereas a genuine tiling with the same profile falls strictly below $S_\rho(\Theta)$ as $\rho \uparrow 1$. Thus individual circular rearrangement cannot close the Standard Simplex Conjecture near correlation one.
-  \item \emph{Joint circle packing versus thin-annulus fragmentation.} To capture the joint tiling constraint, Section~\ref{sec:connected} computes the exact optimal measurable response to a connected three-arc source, and Section~\ref{sec:frag} proves a general two-circle inequality (Theorem~\ref{t:joint} and Proposition~\ref{t:mass}) retaining both cellwise fragmentation deficits $\delta_a$ and a $6 \times 6$ semidefinite program $\Psi(p,q)$ encoding triangle closure of the first angular moments. Whenever all six masses are positive, $\Psi(p,q) > 0$ for $p \ne q$; however, at certain boundary profiles with a missing color, $\Psi$ vanishes. In Section~\ref{sec:annulus} (Proposition~\ref{t:thin}), an explicit balanced thin-annulus partition at $\rho = 7/10$ achieves realized fragmentation loss $L_F = O(\varepsilon^2)$ while both the connected-slice cost $L_C$ and the integrated diagonal deficit $J_\delta$ are $\Omega(\varepsilon)$, ruling out any fixed-weight transfer of diagonal fragmentation deficits across radii.
-  \item \emph{Strict gap in the exact first-moment Bellman control problem.} Turning to the Brownian conditional-probability formulation of noise stability \cite{Eldan}, every three-partition induces a simplex martingale whose instantaneous covariance, up to the heat-flow time factor, is represented by a matrix in the compact convex set $\M(p)$ of achievable planar first moments at mass $p$. Keeping this entire set of first moments, Section~\ref{sec:hjb} (Theorem~\ref{t:hjb}) proves that the resulting Markov stochastic-control value $W^*(0,b)$ from the balanced start $b = (1/3,1/3,1/3)$ strictly exceeds $S_\rho(\Theta)$ for \emph{every} $0 < \rho < 1$, with an outward-rounded certified gain $> 2.74 \times 10^{-8}$ at $\rho = 7/10$ (numerical grid estimate $\approx 0.64108$ versus $S_{7/10}(\Theta) \approx 0.63978$). Because the unbalanced Standard Simplex Conjecture fails \cite{HMN}, allowing pathwise partition switching once the martingale enters unbalanced states produces an unavoidable positive gain, ruling out a supermartingale bound based solely on this pointwise first-moment constraint.
+The rest of the paper delineates four barriers limiting quadratic, rearrangement, and first-moment relaxations:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item \emph{Quadratic angular ceiling} (Section~\ref{sec:coverage}, Appendix~\ref{ap:reverse}). An explicit mean-zero radial test function reverses \eqref{eq:ang-quad} at $\rho = 0.57111$ under any measurable radius-dependent mixture of the three angular bounds, confining their continuous reach $R_*$ to $0.57020 \le R_* < 0.57111$.
+  \item \emph{Near-one rearrangement failure} (Section~\ref{sec:endpoint}, Theorem~\ref{t:endpoint}). Discarding joint circle tiling leaves $\U_\rho(p) > S_\rho(\Theta)$ on $[0.99997, 1)$ for an explicit balanced profile whose genuine tiling lies strictly below $S_\rho(\Theta)$ as $\rho \uparrow 1$.
+  \item \emph{Joint packing versus thin-annulus fragmentation} (Sections~\ref{sec:connected}--\ref{sec:annulus}, Proposition~\ref{p:connected}, Theorem~\ref{t:joint}, Propositions~\ref{t:mass}--\ref{t:thin}). We find the optimal response to a connected three-arc source and prove a two-circle deficit bound combining cellwise deficits $\delta_a$ with a $6\times 6$ semidefinite moment bound $\Psi(p,q)$. While $\Psi > 0$ on distinct positive triples, boundary degeneracies allow a thin annulus of mass $\varepsilon$ at $\rho = 7/10$ to achieve realized loss $L_F = O(\varepsilon^2)$ while connected-slice and diagonal deficits $L_C, J_\delta$ remain $\Omega(\varepsilon)$.
+  \item \emph{First-moment Bellman barrier} (Section~\ref{sec:hjb}, Theorem~\ref{t:hjb}). Among continuous simplex martingales constrained only by the exact set $\M(p)$ of achievable Gaussian first-moment matrices, an admissible Markov diffusion beats $S_\rho(\Theta)$ for every $0 < \rho < 1$ (certified gain $> 2.74 \times 10^{-8}$ at $\rho = 7/10$), ruling out any supermartingale proof relying solely on pointwise first moments.
 \end{enumerate}
 
-Figure~\ref{fig:obstructions} illustrates the two geometric mechanisms behind Theorem~\ref{t:endpoint} and Proposition~\ref{t:thin}.
+Figure~\ref{fig:landscape} summarizes these regimes and relaxation gaps; Appendices~\ref{ap:ang}--\ref{ap:reverse} give self-contained proofs of the angular majorants, truncation and quadrature error budgets, and the reverse witness.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[scale=0.96, >=stealth]
-  % Panel (a): Endpoint obstruction profile
-  \begin{scope}[shift={(-3.55,0)}]
-    \node[anchor=west, font=\small\bfseries] at (-3.10, 2.55) {(a) Missing-color inner disk ($r < R$)};
-    \draw[gray!45, rounded corners=4pt, fill=gray!3, line width=0.65pt] (-3.10, -2.35) rectangle (3.10, 2.25);
+\begin{tikzpicture}[scale=0.94, >=stealth]
+  % Outer frame
+  \draw[gray!40, rounded corners=4pt, fill=gray!2, line width=0.6pt] (-0.45, -3.72) rectangle (15.55, 2.92);
 
-    % Outer circle
-    \begin{scope}[shift={(0, 0.08)}]
-      % Genuine tiling outside R: angle pi (left ray), +pi*p(r) curving from 0 to 60 deg, -pi*p(r) from 0 to -60 deg
-      \begin{scope}
-        \clip (0,0) circle (1.72);
-        % Color 2 upper half
-        \fill[blue!14] (-1.8, 0) rectangle (1.8, 1.8);
-        % Color 3 lower half
-        \fill[teal!14] (-1.8, -1.8) rectangle (1.8, 0);
-        % Color 1 wedge outside r=0.58
-        \fill[orange!22]
-          (0.58, 0)
-          .. controls (0.95, 0.42) and (1.32, 0.92) .. (62:1.72)
-          arc (62:-62:1.72)
-          .. controls (1.32, -0.92) and (0.95, -0.42) .. (0.58, 0) -- cycle;
-      \end{scope}
+  % Panel A header
+  \node[anchor=west, font=\small\bfseries] at (-0.20, 2.62) {(a) Correlation regimes and certified thresholds on $\rho \in (0,1)$ \normalfont\footnotesize\textit{(schematic scale)}};
 
-      % Outer boundary circle (subtle)
-      \draw[gray!55, line width=0.6pt] (0,0) circle (1.72);
-      % Inner disk r = R
-      \draw[gray!70, dashed, line width=0.7pt] (0,0) circle (0.58);
-      % Left straight ray (angle pi)
-      \draw[black!75, line width=0.85pt] (-1.72, 0) -- (0.58, 0);
-      % Curved interfaces for color 1
-      \draw[orange!75!black, line width=0.95pt]
-        (0.58, 0) .. controls (0.95, 0.42) and (1.32, 0.92) .. (62:1.72);
-      \draw[orange!75!black, line width=0.95pt]
-        (0.58, 0) .. controls (0.95, -0.42) and (1.32, -0.92) .. (-62:1.72);
-      % Reference sector rays (dotted)
-      \draw[gray!65, dotted, line width=0.65pt] (0,0) -- (60:1.72);
-      \draw[gray!65, dotted, line width=0.65pt] (0,0) -- (-60:1.72);
+  % Colored interval bands along axis y = 0.80..1.20
+  \fill[teal!18] (0.5, 0.80) rectangle (2.4, 1.20);
+  \fill[blue!18] (2.4, 0.80) rectangle (6.0, 1.20);
+  \fill[purple!18] (12.75, 0.80) rectangle (14.7, 1.20);
 
-      \node[font=\scriptsize, text=orange!75!black] at (1.18, 0.0) {$A_1$};
-      \node[font=\scriptsize, text=blue!75!black] at (-0.65, 0.95) {$A_2$};
-      \node[font=\scriptsize, text=teal!75!black] at (-0.65, -0.95) {$A_3$};
-      \node[font=\tiny, text=gray!75!black] at (-0.06, 0.27) {$r<R$};
-    \end{scope}
-    \node[anchor=south, font=\scriptsize, text=gray!75!black] at (0, -2.22) {Saves one ray on $r < R$; curves outside};
-  \end{scope}
+  % Axis
+  \draw[black!80, line width=0.8pt] (0.5, 0.80) -- (14.7, 0.80);
+  \foreach \x/\lbl in {0.5/{$0$}, 2.4/{$1/16$}, 6.0/{$0.57020$}, 7.65/{$0.57111$}, 10.65/{$0.70$}, 12.75/{$0.99997$}, 14.7/{$1$}} {
+    \draw[black!80, line width=0.7pt] (\x, 0.72) -- (\x, 1.22);
+    \node[anchor=north, font=\scriptsize] at (\x, 0.67) {\lbl};
+  }
 
-  % Panel (b): Thin annulus fragmentation escape
-  \begin{scope}[shift={(3.55,0)}]
-    \node[anchor=west, font=\small\bfseries] at (-3.10, 2.55) {(b) Thin-annulus fragmentation ($A^\varepsilon$)};
-    \draw[gray!45, rounded corners=4pt, fill=gray!3, line width=0.65pt] (-3.10, -2.35) rectangle (3.10, 2.25);
+  % Interval annotations above axis (well below header at 2.62)
+  \node[font=\scriptsize, align=center, text=teal!60!black, anchor=south] at (1.45, 1.32) {Laguerre trace\\$< 1.578 < 2$};
+  \node[font=\scriptsize, align=center, text=blue!65!black, anchor=south] at (4.20, 1.32) {743 certified boxes\\Thm.~\ref{t:positive}: $S_\rho(A) \le S_\rho(\Theta)$};
+  \draw[red!70!black, line width=0.9pt, dashed] (7.65, 0.80) -- (7.65, 1.36);
+  \node[font=\scriptsize, align=center, text=red!70!black, anchor=south] at (7.65, 1.38) {Reverse witness\\$R_* < 0.57111$};
+  \draw[orange!80!black, line width=0.9pt, dashed] (10.65, 0.80) -- (10.65, 1.36);
+  \node[font=\scriptsize, align=center, text=orange!75!black, anchor=south] at (10.65, 1.38) {Thin annulus $O(\varepsilon^2)$\\Bellman $> 2.74{\times}10^{-8}$};
+  \node[font=\scriptsize, align=center, text=purple!70!black, anchor=south] at (13.72, 1.32) {$\U_\rho(p) > S_\rho(\Theta)$\\(Thm.~\ref{t:endpoint})};
 
-    \begin{scope}[shift={(0, 0.08)}]
-      % Outer shell M (u in [2/3+eps/2, 1]): full Color 1
-      \fill[orange!22] (0,0) circle (1.78);
-      % Outer annulus of Q (u in (1/2+eps, 2/3+eps/2)): right semicircle Color 2, left semicircle Color 3
-      \fill[blue!14] (0,0) -- (-90:1.42) arc (-90:90:1.42) -- cycle;
-      \fill[teal!14] (0,0) -- (90:1.42) arc (90:270:1.42) -- cycle;
-      % Thin annulus F (u in [1/2, 1/2+eps], exaggerated for visibility):
-      % Color 1 on top and bottom quarter arcs, Color 2 on right (-45 to 45), Color 3 on left (135 to 225)
-      \fill[orange!34] (0,0) circle (1.06);
-      \fill[blue!26] (0,0) -- (-45:1.06) arc (-45:45:1.06) -- cycle;
-      \fill[teal!26] (0,0) -- (135:1.06) arc (135:225:1.06) -- cycle;
-      % Inner disk of Q (u in [0, 1/2)): right semicircle Color 2, left semicircle Color 3
-      \fill[blue!14] (0,0) -- (-90:0.72) arc (-90:90:0.72) -- cycle;
-      \fill[teal!14] (0,0) -- (90:0.72) arc (90:270:0.72) -- cycle;
+  % Full-range Bellman span below axis ticks
+  \draw[<->, orange!80!black, line width=0.9pt] (0.55, 0.10) -- (14.65, 0.10);
+  \node[fill=gray!2, inner sep=2pt, font=\scriptsize, text=orange!75!black] at (7.6, 0.10) {First-moment Bellman barrier: $W^*(0,b) > S_\rho(\Theta)$ for all $0 < \rho < 1$ (Thm.~\ref{t:hjb})};
 
-      % Circles and rays
-      \draw[gray!55, line width=0.6pt] (0,0) circle (1.78);
-      \draw[black!70, line width=0.75pt] (0,0) circle (1.42);
-      \draw[black!70, line width=0.75pt] (0,0) circle (1.06);
-      \draw[black!70, line width=0.75pt] (0,0) circle (0.72);
-      \draw[black!70, line width=0.75pt] (0, -0.72) -- (0, 0.72);
-      \draw[black!70, line width=0.75pt] (0, 1.06) -- (0, 1.42);
-      \draw[black!70, line width=0.75pt] (0, -1.42) -- (0, -1.06);
-      \foreach \ang in {45,135,225,315} {
-        \draw[black!70, line width=0.7pt] (\ang:0.72) -- (\ang:1.06);
-      }
+  % Divider
+  \draw[gray!35, line width=0.5pt] (-0.20, -0.32) -- (15.30, -0.32);
 
-      \node[font=\scriptsize, text=blue!75!black] at (0.36, 0.0) {$Q_2$};
-      \node[font=\scriptsize, text=teal!75!black] at (-0.36, 0.0) {$Q_3$};
-      \node[font=\tiny, text=orange!75!black] at (0, 0.89) {$F_1$};
-      \node[font=\tiny, text=orange!75!black] at (0, -0.89) {$F_1$};
-      \node[font=\tiny, text=blue!75!black] at (0.89, 0) {$F_2$};
-      \node[font=\tiny, text=teal!75!black] at (-0.89, 0) {$F_3$};
-      \node[font=\tiny, text=blue!75!black] at (32:1.24) {$Q_2$};
-      \node[font=\tiny, text=teal!75!black] at (148:1.24) {$Q_3$};
-      \node[font=\scriptsize, text=orange!75!black] at (0, 1.60) {$M_1$ (full)};
-    \end{scope}
-    \node[anchor=south, font=\scriptsize, text=gray!75!black] at (0, -2.22) {$F_1$ splits into $2$ arcs; $F_2, F_3$ align with $Q$};
-  \end{scope}
+  % Panel B header
+  \node[anchor=west, font=\small\bfseries] at (-0.20, -0.66) {(b) Relaxation hierarchy and breakdown mechanisms};
+
+  % Nodes in relaxation chain
+  \node[draw=black!70, fill=white, rounded corners=3pt, minimum width=2.40cm, minimum height=0.86cm, align=center, font=\scriptsize] (N0) at (1.40, -1.52) {\textbf{Genuine partition}\\$S_\rho(A)$};
+  \node[draw=blue!60!black, fill=blue!5, rounded corners=3pt, minimum width=2.55cm, minimum height=0.86cm, align=center, font=\scriptsize] (N1) at (5.60, -1.52) {\textbf{Joint packing}\\(Prop.~\ref{p:connected}, \ref{t:mass})};
+  \node[draw=purple!65!black, fill=purple!5, rounded corners=3pt, minimum width=2.65cm, minimum height=0.86cm, align=center, font=\scriptsize] (N2) at (9.85, -1.52) {\textbf{Indiv.\ centered arcs}\\$\U_\rho(p)$};
+  \node[draw=red!65!black, fill=red!5, rounded corners=3pt, minimum width=2.65cm, minimum height=0.86cm, align=center, font=\scriptsize] (N3) at (13.95, -1.52) {\textbf{Quadratic bounds}\\Eq.~\eqref{eq:ang-quad}};
+
+  % Bellman branch below N1 (ample clearance on both left and right)
+  \node[draw=orange!75!black, fill=orange!6, rounded corners=3pt, minimum width=4.05cm, minimum height=0.66cm, align=center, font=\scriptsize] (NB) at (6.20, -3.18) {\textbf{First-moment control} $W^*(0,b)$};
+
+  % Arrows between nodes
+  \draw[->, black!75, line width=0.8pt] (N0.east) -- node[above, font=\scriptsize] {$\le$} (N1.west);
+  \draw[->, black!75, line width=0.8pt] (N1.east) -- node[above, font=\scriptsize] {$\le$} (N2.west);
+  \draw[->, black!75, line width=0.8pt] (N2.east) -- node[above, font=\scriptsize] {$\le$} (N3.west);
+  \draw[->, orange!75!black, line width=0.8pt] (N0.south) |- (NB.west);
+  \node[font=\tiny, text=orange!75!black, align=center] at (2.78, -2.96) {$\le$ (martingale)};
+
+  % Failure annotations below each relaxation box
+  \node[font=\tiny, align=center, text=blue!65!black] at (5.60, -2.30) {Thin annulus: $L_F{=}O(\varepsilon^2)$\\vs.\ $L_C, J_\delta{=}\Omega(\varepsilon)$ at $0.70$};
+  \node[font=\tiny, align=center, text=purple!70!black] at (9.85, -2.30) {Exceeds $S_\rho(\Theta)$ on\\$[0.99997,1)$ (Thm.~\ref{t:endpoint})};
+  \node[font=\tiny, align=center, text=red!70!black] at (13.95, -2.30) {$\le S_\rho(\Theta)$ on $(0,0.57020]$;\\fails at $0.57111$};
+  \node[font=\tiny, align=left, text=orange!75!black, anchor=west] at (8.55, -3.18) {Exceeds $S_\rho(\Theta)$ for all $0 < \rho < 1$\\(unbalanced switching, Sec.~\ref{sec:hjb})};
 \end{tikzpicture}
-\caption{Geometric mechanisms of the two structural obstructions. (a) In Theorem~\ref{t:endpoint}, removing color $1$ on a small disk $r < R$ saves perimeter; under color-by-color circular rearrangement the outer curved interfaces cost less than the saving, whereas in the genuine tiling shown here the shared interfaces reverse the sign. (b) In Proposition~\ref{t:thin}, splitting color $1$ into two opposite arcs on a thin annulus $F$ of mass $\varepsilon$ keeps colors $2$ and $3$ aligned with their semicircles on $Q$, so fragmentation loss occurs only on $F \times F$ (order $\varepsilon^2$).}
-\label{fig:obstructions}
+\caption{Overview of the certified optimality range and the four structural obstructions across correlation $\rho \in (0,1)$ and relaxation levels.}
+\label{fig:landscape}
 \end{figure}
-
-The remainder of the paper is organized as follows. Section~\ref{sec:radial} reduces Theorem~\ref{t:positive} to a weighted radial operator comparison and summarizes both the positive interval coverage through $0.57020$ and the universal reverse witness at $0.57111$. Section~\ref{sec:endpoint} proves Theorem~\ref{t:endpoint}, showing that individual circular rearrangement fails throughout $[0.99997, 1)$. Section~\ref{sec:connected} derives the sharp pairwise response to a connected three-arc source, Section~\ref{sec:frag} establishes the general moment--fragmentation inequality and the $6 \times 6$ semidefinite bound $\Psi(p,q)$, and Section~\ref{sec:annulus} constructs the thin-annulus partition at $\rho = 7/10$. Section~\ref{sec:hjb} proves Theorem~\ref{t:hjb}, establishing a strict positive gap in the exact first-moment Bellman relaxation at every $0 < \rho < 1$, together with a certified lower bound and numerical HJB diagnostics at $\rho = 7/10$. Self-contained proofs of the angular majorants, the analytic truncation and directed-quadrature error budgets, and the reverse witness appear in Appendices~\ref{ap:ang}--\ref{ap:reverse}.
 
 \section{Circular rearrangement and the radial operator}\label{sec:radial}
 
@@ -204,7 +171,7 @@ For any measurable planar three-partition $A = (A_1, A_2, A_3)$, let $p_i(x) \in
 \[
   S_\rho(A) \le \U_\rho(p) := \iint_{[0,\infty)^2} E(x,y) \sum_{i=1}^3 L_a\bigl(p_i(x), p_i(y)\bigr)\,d\nu(x)\,d\nu(y).
 \]
-The regular sector partition $\Theta$ attains equality in this bound at the constant profile $p_* = (b, b, b)$. Since the existence of maximizers and the dimension-reduction theorem of Heilman and Tarter \cite[Theorem~1.9]{HT} reduce the balanced three-cell value comparison in every dimension $n \ge 2$ to the plane, establishing $\U_\rho(p) \le \U_\rho(p_*)$ for all measurable balanced radial profiles proves Theorem~\ref{t:positive}.
+The regular sector partition $\Theta$ attains equality in this bound at the constant profile $p_* = (b, b, b)$. By the existence of maximizers and the dimension-reduction theorem of Heilman and Tarter \cite[Theorem~1.9]{HT}, the balanced three-cell supremum in every dimension $n \ge 2$ is attained in $\R^2$; establishing $\U_\rho(p) \le \U_\rho(p_*)$ for all measurable balanced radial profiles therefore proves Theorem~\ref{t:positive}.
 
 Writing $z = p - p_*$ and $w = q - p_*$, we employ three valid pointwise pairs $(U, V)$ in the quadratic angular majorant
 \begin{equation}\label{eq:ang-quad}
@@ -240,7 +207,7 @@ Integrating \eqref{eq:ang-quad} against $\nu \otimes \nu$ shows that $\U_\rho(p)
 \end{equation}
 holds for every bounded measurable function $f$ with $\int_0^\infty f\,d\nu = 0$. Moreover, a strict constant smaller than $2$ on the right-hand side forces $p = p_*$ almost everywhere at equality in the centered-arc problem.
 
-Because $\int f\,d\nu = 0$, subtracting any bounded additive function $\ell(x) + \ell(y)$ from $K(x,y)$ leaves $\langle f, K f \rangle_{L^2(\nu)}$ unchanged. Choosing any positive weight $m(x)$ satisfying $m(x)^2 j(x) \ge 1$ and the growth bound verified in Appendix~\ref{ap:cert}, consider the symmetric Hilbert--Schmidt kernel on $L^2([0,\infty), dx)$ defined by
+Because $\int f\,d\nu = 0$, subtracting any bounded additive function $\ell(x) + \ell(y)$ from $K(x,y)$ leaves $\langle f, K f \rangle_{L^2(\nu)}$ unchanged. Choosing any positive weight $m(x)$ satisfying $m(x)^2 j(x) \ge 1$ and ensuring $B_m \in L^2([0,\infty)^2, dx\,dy)$ (verified in Appendix~\ref{ap:cert}), consider the symmetric Hilbert--Schmidt kernel on $L^2([0,\infty), dx)$ defined by
 \begin{equation}\label{eq:Bm}
   B_m(x,y) = 2 m(x) m(y) e^{-(x^2 + y^2)/2}\bigl[K(x,y) - \ell(x) - \ell(y)\bigr].
 \end{equation}
@@ -248,7 +215,7 @@ Under the substitution $F(x) = \sqrt{2}\,x e^{-x^2/2} f(x)/m(x)$, we have $\lang
 
 \subsection{Continuous coverage and a sharp reverse barrier}\label{sec:coverage}
 
-For $0 < \rho \le 1/16$, the exact radial Markov kernel $K_\rho = E u_0$ is diagonalized by the Laguerre polynomials, yielding a single analytic trace bound valid uniformly near zero. Across $[1/16, 0.57020]$, we cover the correlation interval by contiguous outward-rounded boxes using progressively tighter operator bounds: Hilbert--Schmidt norm $H^2 < 4$, spectral deflation $\lambda_{\max} < 2$, and Temple's residual bound with piecewise-constant and piecewise-affine trial vectors. Table~\ref{tab:positive} summarizes the full coverage; the analytic truncation and quadrature error budgets appear in Appendix~\ref{ap:cert}. Every certified upper bound lies strictly below the target integer, proving Theorem~\ref{t:positive}.
+For $0 < \rho \le 1/16$, the exact radial Markov kernel $K_\rho = E u_0$ is diagonalized by the Laguerre polynomials, yielding a single analytic trace bound valid uniformly near zero. Across $[1/16, 0.57020]$, we cover the correlation interval by contiguous outward-rounded boxes using progressively tighter operator bounds: Hilbert--Schmidt norm $H^2 < 4$, spectral deflation $\lambda_{\max} < 2$, and Temple's residual bound with piecewise-constant and piecewise-affine trial vectors. Table~\ref{tab:positive} summarizes the full coverage; the analytic truncation and quadrature error budgets appear in Appendix~\ref{ap:cert}. Every certified upper bound lies strictly below the corresponding threshold ($2$ or $4$), proving Theorem~\ref{t:positive}.
 
 \begin{table}[ht]
 \centering\small
@@ -269,15 +236,15 @@ $[0.5688,\,0.5702]$ & affine-trial Temple bound $< 2$ & $107$ & $1.999989$ \\
 \end{tabular}
 \end{table}
 
-Remarkably, the certified endpoint $0.57020$ sits within $10^{-3}$ of the absolute theoretical limit of the three quadratic angular bounds \eqref{eq:ang-quad}. In Appendix~\ref{ap:reverse}, a single explicit mean-zero test function $h$ supported on $[0,6]$ produces a quadratic excess strictly greater than $3.0462 \times 10^{-6}$ at $\rho = 0.57111$, even after minimizing pointwise over the three angular branches inside the double integral. By continuity in $\rho$, the same obstruction persists on an open neighborhood of $0.57111$. Thus, denoting by $R_*$ the supremum of endpoints through which measurable mixtures of the three pairs in \eqref{eq:ang-quad} yield continuous coverage starting from $2/5$, we obtain the bracket
+The certified endpoint $0.57020$ lies within $10^{-3}$ of the theoretical limit of the three quadratic angular bounds \eqref{eq:ang-quad}. In Appendix~\ref{ap:reverse}, a single explicit mean-zero test function $h$ supported on $[0,6]$ produces a quadratic excess strictly greater than $3.0462 \times 10^{-6}$ at $\rho = 0.57111$, even after minimizing pointwise over the three angular branches inside the double integral. By continuity in $\rho$, the same obstruction persists on an open neighborhood of $0.57111$. Thus, denoting by $R_*$ the supremum of endpoints through which measurable mixtures of the three pairs in \eqref{eq:ang-quad} yield continuous coverage starting from $2/5$, we obtain the bracket
 \[
   0.57020 \le R_* < 0.57111.
 \]
-We emphasize that this reverse witness tests only the quadratic majorants \eqref{eq:ang-quad}; it does not produce a partition whose noise stability exceeds $S_\rho(\Theta)$.
+This reverse witness tests only the quadratic majorants \eqref{eq:ang-quad}; it does not produce a partition whose noise stability exceeds $S_\rho(\Theta)$.
 
 \section{An obstruction to individual rearrangement near correlation one}\label{sec:endpoint}
 
-A deeper obstruction arises before any quadratic relaxation is introduced: even the exact individually centered arc functional $\U_\rho(p)$ fails to be maximized by the constant profile $p_*$ near $\rho = 1$.
+Even without passing to quadratic majorants, the exact individually centered arc functional $\U_\rho(p)$ fails to be maximized by $p_*$ near $\rho = 1$.
 
 \begin{theorem}\label{t:endpoint}
 There exists an explicit piecewise-smooth balanced radial profile $p = (p_1, p_2, p_3)$ such that
@@ -287,6 +254,95 @@ There exists an explicit piecewise-smooth balanced radial profile $p = (p_1, p_2
 \]
 By contrast, a genuine planar partition with the same radial profile has noise stability strictly smaller than $S_\rho(\Theta)$ for all $\rho$ sufficiently close to $1$.
 \end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.96, >=stealth]
+  % Panel (a): Endpoint obstruction profile
+  \begin{scope}[shift={(-3.55,0)}]
+    \node[anchor=west, font=\small\bfseries] at (-3.10, 2.55) {(a) Missing-color inner disk ($r < R$)};
+    \draw[gray!45, rounded corners=4pt, fill=gray!3, line width=0.65pt] (-3.10, -2.35) rectangle (3.10, 2.25);
+
+    \begin{scope}[shift={(0, 0.08)}]
+      \begin{scope}
+        \clip (0,0) circle (1.76);
+        \fill[blue!14] (-1.85, 0) rectangle (1.85, 1.85);
+        \fill[teal!14] (-1.85, -1.85) rectangle (1.85, 0);
+        \fill[orange!22]
+          (0.62, 0)
+          .. controls (0.98, 0.42) and (1.35, 0.94) .. (62:1.76)
+          arc (62:-62:1.76)
+          .. controls (1.35, -0.94) and (0.98, -0.42) .. (0.62, 0) -- cycle;
+      \end{scope}
+
+      \draw[gray!55, line width=0.6pt] (0,0) circle (1.76);
+      \draw[gray!75, dashed, line width=0.75pt] (0,0) circle (0.62);
+      \draw[black!75, line width=0.85pt] (-1.76, 0) -- (0.62, 0);
+      \draw[orange!75!black, line width=0.95pt]
+        (0.62, 0) .. controls (0.98, 0.42) and (1.35, 0.94) .. (62:1.76);
+      \draw[orange!75!black, line width=0.95pt]
+        (0.62, 0) .. controls (0.98, -0.42) and (1.35, -0.94) .. (-62:1.76);
+      % Reference sector rays of Theta
+      \draw[gray!65, dotted, line width=0.7pt] (0,0) -- (60:1.76);
+      \draw[gray!65, dotted, line width=0.7pt] (0,0) -- (-60:1.76);
+
+      \node[font=\scriptsize, text=orange!75!black] at (1.22, 0.0) {$A_1$};
+      \node[font=\scriptsize, text=blue!75!black] at (-0.75, 0.98) {$A_2$};
+      \node[font=\scriptsize, text=teal!75!black] at (-0.75, -0.98) {$A_3$};
+      \node[font=\tiny, text=gray!75!black] at (-0.05, 0.28) {$r<R$};
+      \node[font=\tiny, text=gray!70!black, anchor=west] at (58:1.80) {$\Theta$};
+      \node[font=\tiny, text=gray!70!black, anchor=west] at (-58:1.80) {$\Theta$};
+    \end{scope}
+    \node[anchor=south, font=\scriptsize, text=gray!75!black] at (0, -2.22) {Saves one ray on $r < R$; curves outside};
+  \end{scope}
+
+  % Panel (b): Thin annulus fragmentation escape
+  \begin{scope}[shift={(3.55,0)}]
+    \node[anchor=west, font=\small\bfseries] at (-3.10, 2.55) {(b) Thin-annulus fragmentation ($A^\varepsilon$)};
+    \draw[gray!45, rounded corners=4pt, fill=gray!3, line width=0.65pt] (-3.10, -2.35) rectangle (3.10, 2.25);
+
+    \begin{scope}[shift={(0, 0.08)}]
+      % Outer shell M: r in [1.44, 1.84]
+      \fill[orange!22] (0,0) circle (1.84);
+      % Outer annulus of Q: r in [1.04, 1.44]
+      \fill[blue!14] (0,0) -- (-90:1.44) arc (-90:90:1.44) -- cycle;
+      \fill[teal!14] (0,0) -- (90:1.44) arc (90:270:1.44) -- cycle;
+      % Thin annulus F: r in [0.66, 1.04] (exaggerated width for legibility)
+      \fill[orange!34] (0,0) circle (1.04);
+      \fill[blue!26] (0,0) -- (-45:1.04) arc (-45:45:1.04) -- cycle;
+      \fill[teal!26] (0,0) -- (135:1.04) arc (135:225:1.04) -- cycle;
+      % Inner disk of Q: r in [0, 0.66]
+      \fill[blue!14] (0,0) -- (-90:0.66) arc (-90:90:0.66) -- cycle;
+      \fill[teal!14] (0,0) -- (90:0.66) arc (90:270:0.66) -- cycle;
+
+      % Circles and rays
+      \draw[gray!55, line width=0.6pt] (0,0) circle (1.84);
+      \draw[black!70, line width=0.75pt] (0,0) circle (1.44);
+      \draw[black!70, line width=0.75pt] (0,0) circle (1.04);
+      \draw[black!70, line width=0.75pt] (0,0) circle (0.66);
+      \draw[black!70, line width=0.75pt] (0, -0.66) -- (0, 0.66);
+      \draw[black!70, line width=0.75pt] (0, 1.04) -- (0, 1.44);
+      \draw[black!70, line width=0.75pt] (0, -1.44) -- (0, -1.04);
+      \foreach \ang in {45,135,225,315} {
+        \draw[black!70, line width=0.7pt] (\ang:0.66) -- (\ang:1.04);
+      }
+
+      \node[font=\scriptsize, text=blue!75!black] at (0.33, 0.0) {$Q_2$};
+      \node[font=\scriptsize, text=teal!75!black] at (-0.33, 0.0) {$Q_3$};
+      \node[font=\tiny, text=orange!75!black] at (0, 0.85) {$F_1$};
+      \node[font=\tiny, text=orange!75!black] at (0, -0.85) {$F_1$};
+      \node[font=\tiny, text=blue!75!black] at (0.85, 0) {$F_2$};
+      \node[font=\tiny, text=teal!75!black] at (-0.85, 0) {$F_3$};
+      \node[font=\tiny, text=blue!75!black] at (32:1.24) {$Q_2$};
+      \node[font=\tiny, text=teal!75!black] at (148:1.24) {$Q_3$};
+      \node[font=\scriptsize, text=orange!75!black] at (0, 1.64) {$M_1$ (full)};
+    \end{scope}
+    \node[anchor=south, font=\scriptsize, text=gray!75!black] at (0, -2.22) {$F_1$ splits into $2$ arcs; $F_2, F_3$ align with $Q$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometric mechanisms of the two spatial obstructions (not to scale). (a) In Theorem~\ref{t:endpoint}, removing color $1$ on a small disk $r < R$ saves perimeter; under color-by-color circular rearrangement the outer curved interfaces cost less than the saving, whereas in the genuine tiling shown here (with dotted $\Theta$ reference rays) the shared interfaces reverse the sign. (b) In Proposition~\ref{t:thin}, splitting color $1$ into two opposite arcs on a thin annulus $F$ of mass $\varepsilon$ keeps colors $2$ and $3$ aligned with their semicircles on $Q$, confining fragmentation loss to $F \times F$ (order $\varepsilon^2$).}
+\label{fig:obstructions}
+\end{figure}
 
 \begin{proof}[Construction and perimeter comparison]
 Work in physical Gaussian radius $r = |X|$, with marginal density $r e^{-r^2/2}\,dr$. Fix $R = 1/50$ and define
@@ -326,7 +382,7 @@ By the standard small-noise perimeter asymptotic for finite-perimeter Gaussian s
   \frac{G}{\sqrt{2\pi}} \in (0.00052014,\,0.00052261), \qquad
   \frac{G_{\mathrm{tile}}}{\sqrt{2\pi}} \in (-0.00010291,\,-0.00009950).
 \]
-For completeness, the lower perimeter limit follows directly by localization: along any compact smooth boundary arc, writing an interior point in normal coordinates as $z - \sqrt{d}\,t n(z)$ ($t > 0$, $n$ outward), the conditional exit probability converges to $\Prb(N(0,1) > t)$ by tangent half-plane approximation; exhausting the regular boundary and $t > 0$ yields a lower limit of at least $P_\gamma/\sqrt{2\pi}$, while the rotation bound below gives the matching upper limit. This proves the second assertion of Theorem~\ref{t:endpoint}.
+For completeness, the lower perimeter limit follows directly by localization: along any compact smooth boundary arc, writing an interior point in normal coordinates as $z - \sqrt{d}\,t\,\mathbf{n}(z)$ ($t > 0$, $\mathbf{n}$ outward unit normal), the conditional exit probability converges to $\Prb(N(0,1) > t)$ by tangent half-plane approximation; exhausting the regular boundary and $t > 0$ yields a lower limit of at least $P_\gamma/\sqrt{2\pi}$, while the rotation bound below gives the matching upper limit. This proves the second assertion of Theorem~\ref{t:endpoint}.
 \end{proof}
 
 \subsection{Explicit finite correlation range}
@@ -344,7 +400,7 @@ For the three regular sectors $\Theta$, set $Y = Z_\alpha$ and identify $\R^2$ w
 \[
   1 - S_\rho(\Theta) = \frac{3\alpha}{2\pi} - \E\bigl[(3\Delta/(2\pi) - 1)_+\bigr].
 \]
-We claim that the correction term is at most $d/16$ whenever $\rho \ge 0.9$. Substituting $G_0 = z X$ (Jacobian $|X|^2$) shows that $G_0/X$ has planar density $\pi^{-1}(1 + |z|^2)^{-2}$, so $Y/X = \rho + \sqrt{d}\,G_0/X$ has density $d\pi^{-1}(d + |z - \rho|^2)^{-2}$. For $2\pi/3 \le |\arg z| \le \pi$, we have $\cos(\arg z) \le -1/2$, so $d + |z - \rho|^2 = 1 + |z|^2 - 2\rho|z|\cos(\arg z) \ge 1 + |z|^2 + \rho|z|$. Thus the radial integral after factoring out $d/\pi$ satisfies
+We claim that the correction term is at most $d/16$ whenever $\rho \ge 0.9$. Substituting $G_0 = w X$ (Jacobian $|X|^2$) shows that $G_0/X$ has planar density $\pi^{-1}(1 + |w|^2)^{-2}$, so $z := Y/X = \rho + \sqrt{d}\,G_0/X$ has density $d\pi^{-1}(d + |z - \rho|^2)^{-2}$. For $2\pi/3 \le |\arg z| \le \pi$, we have $\cos(\arg z) \le -1/2$, so $d + |z - \rho|^2 = 1 + |z|^2 - 2\rho|z|\cos(\arg z) \ge 1 + |z|^2 + \rho|z|$. Thus the radial integral after factoring out $d/\pi$ satisfies
 \[
   \int_0^\infty \frac{u\,du}{(1 + u^2 + \rho u)^2}
   \le \int_{[0,1/2]\cup[2,\infty)} \frac{u\,du}{(1 + u^2)^2}
@@ -389,7 +445,7 @@ We first record a general dual formula for any fixed measurable source partition
   \sup_{(F_i),\,|F_i|=q_i} \sum_{i=1}^3 \int_{F_i} s_i
   = \inf_{\lambda \in \R^3}\left\{q \cdot \lambda + \int_\T \max_{1 \le i \le 3}(s_i - \lambda_i)\right\}.
 \end{equation}
-The upper bound in \eqref{eq:D} is immediate pointwise from $\sum_i \1_{F_i} = 1$. For the converse, relax to fractional measurable selectors $b_i \ge 0$ with $\sum_i b_i = 1$ and $\int b_i = q_i$. The maximum is attained by weak-$*$ compactness and is concave in $q$. At an interior vector $q$, a supporting affine functional of slope $\lambda$ yields the right-hand side of \eqref{eq:D}, and any maximizing selector assigns positive weight only to labels attaining $\max_i(s_i - \lambda_i)$. Partitioning each of the finitely many tie regions via nonatomicity of Lebesgue measure produces an indicator partition with the same masses and objective; zero-mass target labels are accommodated by taking their multipliers arbitrarily large.
+The upper bound in \eqref{eq:D} is immediate pointwise from $\sum_i \1_{F_i} = 1$. For the converse, relax to fractional measurable selectors $b_i \ge 0$ with $\sum_i b_i = 1$ and $\int b_i = q_i$. The maximum is attained by weak-$*$ compactness and is concave in $q$. At an interior vector $q$, a supporting affine functional of slope $\lambda$ yields the right-hand side of \eqref{eq:D}, and any maximizing selector assigns positive weight only to labels attaining $\max_i(s_i - \lambda_i)$. Partitioning each of the finitely many tie sets $\{\theta \in \T : \arg\max_i(s_i(\theta) - \lambda_i) = S\}$ ($|S| \ge 2$) via nonatomicity of Lebesgue measure produces an indicator partition with the same masses and objective; zero-mass target labels are accommodated by taking their multipliers arbitrarily large.
 
 Now orient the connected source so that color $1$ occupies $I_p = [-p/2, p/2]$, color $2$ occupies $[p/2, 1/2]$, and color $3$ is its reflection $[-1/2, -p/2]$. On $[0, 1/2]$, reflection of the integration variable gives $\cos(2\pi(\theta - t)) \ge \cos(2\pi(\theta + t))$ for $0 \le \theta, t \le 1/2$, whence $s_2 \ge s_3$ on $[0, 1/2]$. Writing $c = (1+p)/4$ for the midpoint of color $2$, differentiation at arc endpoints shows that $s_1$ is decreasing on $[0, 1/2]$ while $s_2$ increases on $[0, c]$ and is symmetric about $c$. Thus $D := s_1 - s_2$ decreases on $[0, c]$; for $\theta \in [c, 1/2]$, we have $s_2(\theta) \ge s_2(1/2) = s_2(p/2)$ and $s_1(\theta) \le s_1(p/2)$, so $D(\theta) \le D(p/2) \le D(q/2)$. Choosing $\lambda_1 = D(q/2)$ and $\lambda_2 = \lambda_3 = 0$ in \eqref{eq:D}, the pointwise maximum is attained by assigning $[-q/2, q/2]$ to color $1$, $[q/2, 1/2]$ to color $2$, and $[-1/2, -q/2]$ to color $3$. Extreme lengths follow by continuity.
 
@@ -416,7 +472,7 @@ Both are nonnegative by circular rearrangement. Polarization gives the exact ide
 \[
   2 D_a(f,g) = \sum_{i=1}^3 \Bigl\{\delta_a(f_i) + \delta_a(g_i) + \|f_i - g_i\|_{K_a}^2 - \|\1_{I_{p_i}} - \1_{I_{q_i}}\|_{K_a}^2\Bigr\},
 \]
-where $\|h\|_{K_a}^2 = \langle h, K_a h \rangle$. Notice that the last two terms can cancel $\delta_a(f_i)$ when the partner $g_i$ vanishes.
+where $\|h\|_{K_a}^2 = \langle h, K_a h \rangle$. The last two terms can cancel $\delta_a(f_i)$ when the partner $g_i$ vanishes.
 
 Write $t_p = \sin(\pi p)/\pi$ and let $m(f) = \int_\T f(\theta) e^{2\pi i\theta}\,d\theta$ be the first complex Fourier moment. Whenever $0 < p_i, q_i < 1$, put $u_i = m(f_i)/t_{p_i}$ and $v_i = m(g_i)/t_{q_i}$. By fixed-mass maximization of a cosine projection, $|u_i|, |v_i| \le 1$, and the partition identity $\sum_i f_i = 1$ enforces triangle closure $\sum_i m(f_i) = \sum_i m(g_i) = 0$.
 
@@ -443,7 +499,7 @@ The lower bound is \eqref{eq:first-harm} with $g = f$. For the upper bound, rota
 \]
 Since $0 \le \sinh y \le y e^y$ for $y \ge 0$ and $\xi\cos(\pi p) + \sqrt{1-\xi^2}\sin(\pi p) \le 1$, we obtain $0 \le dh/d\xi \le a t_p$ throughout $[-1,1]$. Subtracting the constant $h(\cos\pi p)$ from $h$ inside $\langle \1_I - f, h \rangle$ and noting that $\1_I - f$ has the sign of $\xi - \cos(\pi p)$ wherever nonzero yields $\langle \1_I - f, h \rangle \le a t_p(t_p - |m(f)|)$, proving \eqref{eq:self-sandwich}.
 
-For every active index $i \in C$, rewrite $2(1 - \RePart(u_i \bar v_i)) = (1 - |u_i|^2) + (1 - |v_i|^2) + |u_i - v_i|^2$. By \eqref{eq:self-sandwich}, $t_p^2 - |m(f)|^2 \ge t_p(t_p - |m(f)|) \ge \delta_a(f)/(2a)$. Substituting this into \eqref{eq:first-harm} and summing over $i \in C$ proves the theorem. Notice also that for $a > 0$ and $p \in (0,1)$, the lower bound in \eqref{eq:self-sandwich} implies that $\delta_a(f) = 0$ forces $|m(f)| = t_p$, hence $f$ coincides almost everywhere with a single rotated arc $I_p$.
+For every active index $i \in C$, rewrite $2(1 - \RePart(u_i \bar v_i)) = (1 - |u_i|^2) + (1 - |v_i|^2) + |u_i - v_i|^2$. By \eqref{eq:self-sandwich}, $t_p^2 - |m(f)|^2 \ge t_p(t_p - |m(f)|) \ge \delta_a(f)/(2a)$. Substituting this into \eqref{eq:first-harm} and summing over $i \in C$ proves the theorem. Note also that for $a > 0$ and $p \in (0,1)$, the lower bound in \eqref{eq:self-sandwich} implies that $\delta_a(f) = 0$ forces $|m(f)| = t_p$, hence $f$ agrees almost everywhere with a single rotated arc $I_p$.
 \end{proof}
 
 Combining triangle closure of the first moments on both circles yields a mass-dependent semidefinite lower bound that can be retained alongside Theorem~\ref{t:joint}. For $p, q$ in the closed probability simplex, write $t = (t_{p_i})_{i=1}^3$ and $s = (t_{q_i})_{i=1}^3$, and define
@@ -478,7 +534,7 @@ Because Proposition~\ref{t:mass} extracts only the first angular harmonic $1 + \
 
 \section{A balanced thin annulus at correlation 7/10}\label{sec:annulus}
 
-In $\R^2$, let $u = 1 - e^{-r^2/2} \in [0,1]$ be the uniform Gaussian radial quantile of $r = |X|$. With $d = 1 - \rho^2$ and $a = \rho rs/d$, the joint density relative to $du\,dv$ and uniform angles factors as $E(r,s)\,k_a$, where
+In $\R^2$, let $u = 1 - e^{-r^2/2}$ and $v = 1 - e^{-s^2/2}$ in $[0,1]$ be the uniform Gaussian radial quantiles of $r = |X|$ and $s = |Y|$. With $d = 1 - \rho^2$ and $a = \rho rs/d$, the joint density relative to $du\,dv$ and uniform angles factors as $E(r,s)\,k_a$, where
 \[
   E(r,s) = d^{-1}\exp\!\left(\frac{\rho rs - \rho^2(r^2 + s^2)/2}{d}\right).
 \]
@@ -520,7 +576,7 @@ On $Q \times F$, colors $2$ and $3$ are concentric with their partners while col
 For the lower bounds, restrict the $Q$-quantile to $Q' = [1/4, 3/8]$. Evaluating endpoint radii on $Q' \times F$ gives $1 < a < 2$ and $E > 1/4$. Any partition $B$ with connected slices incurs on $Q' \times F$ at least the pairwise loss \eqref{eq:C} of Proposition~\ref{p:connected} with $w = m = 1/4$. On $1/16 \le t \le 1/8$, the tent weight satisfies $\min(t, 1/4 - t) \ge 1/16$ and $k_a(t) - k_a(1/4 + t) \ge k_2(1/8) - k_1(5/16) > 1/4$, yielding an angular loss of at least $2 \cdot (1/16) \cdot (1/16) \cdot (1/4) = 1/512$. Counting both orders $Q' \times F$ and $F \times Q'$ gives $L_C \ge 2(\varepsilon/8)(1/4)(1/512) = \varepsilon/8192$. On the same pairs, the self-deficit of color $1$ on $F$ exceeds $e^{-4}/\pi^2 > 1/640$, and the prefactor $1/2$ in $J_\delta$ yields $J_\delta \ge (\varepsilon/8)(1/4)(1/640) = \varepsilon/20480$. Thus $L_F / L_C \le 10240\,\varepsilon$ and $L_F / J_\delta \le 25600\,\varepsilon$.
 \end{proof}
 
-The exact diagonal $r = s$ has zero measure in the product law at $\rho = 7/10$; nearby radii in $F \times F$ contribute strictly positive fragmentation cost, but only on a set of measure $\varepsilon^2$. Note also a complementary degeneracy with connected slices: keeping color $1$ on a fixed arc of length $1/3$ at all radii while assigning the complementary arc of length $2/3$ entirely to color $2$ on $u < 1/2$ and to color $3$ on $u \ge 1/2$ gives a balanced partition with $D_a = 0$ and $\delta_a = 0$ identically, even though its squared radial deviation from $p_*$ integrates to $2/9$. Thus angular fragmentation deficits must be coupled adaptively with radial deviation controls to push beyond the quadratic barrier.
+The exact diagonal $r = s$ has zero measure in the product law at $\rho = 7/10$; nearby radii in $F \times F$ contribute strictly positive fragmentation cost, but only on a set of measure $\varepsilon^2$. A complementary degeneracy occurs with connected slices: keeping color $1$ on a fixed arc of length $1/3$ at all radii while assigning the complementary arc of length $2/3$ entirely to color $2$ on $u < 1/2$ and to color $3$ on $u \ge 1/2$ gives a balanced partition with $D_a = 0$ and $\delta_a = 0$ identically, even though its squared radial deviation from $p_*$ integrates to $2/9$. Angular fragmentation deficits must therefore be coupled adaptively with radial deviation controls to push beyond the quadratic barrier.
 
 \subsection*{A certified comparison at $\varepsilon = 2^{-18}$}
 
@@ -613,7 +669,7 @@ Along $(P_t)_{t_0 \le t \le \rho}$, iterated application of Tanaka's formula to 
   \ge \E_H\Bigl[\max\bigl(0,\, \max_{1 \le j \le 3}(V_{T_j} - V_H)(t_0, P_{t_0})\bigr)\Bigr] - \eta.
 \end{equation}
 
-For any partition $F$, let $e_k(F) \ge 0$ denote its total degree-$k$ Gaussian Hermite energy, so $e_0 = \|p\|^2$, $e_1 = \|M_F\|_F^2$, and $\sum_{k=0}^\infty e_k = 1$. Expanding $V_F(t_0, p) = \sum_{k=0}^\infty \lambda_0^k e_k(F)$ at equal masses gives the finite-correlation lower bound
+For any partition $F$, let $e_k(F) \ge 0$ denote its total degree-$k$ Gaussian Hermite energy, so $e_0 = \|p\|^2$, $e_1 = \|M_F\|_F^2$, and $\sum_{k=0}^\infty e_k = 1$. Expanding $V_F(t_0, p) = \sum_{k=0}^\infty \lambda_0^k e_k(F)$ for both partitions at the same mass vector $p$ gives the finite-correlation lower bound
 \begin{equation}\label{eq:hermite-gap}
   (V_{T_1} - V_H)(t_0, p) \ge \lambda_0\bigl(\|T_1\|_F^2 - \|H\|_F^2\bigr) - \lambda_0^2\bigl(1 - \|p\|^2\bigr).
 \end{equation}
@@ -678,7 +734,7 @@ We prove that for every probability triple $p = (p_1, p_2, p_3)$ (including $0$ 
     1/2 - 1/(4h), & 1/3 < h \le 1/2.
   \end{cases}
 \end{equation}
-For $0 < h \le b = 1/3$, we have $(h - p)_+ \le 3h(b - p)_+$ and $(h - (1 - p))_+ \le 3h(p - 2b)_+$. Writing $s_i = p_i - b$ ($\sum s_i = 0$), it suffices to show $\sum_i [(-s_i)_+^2 + (s_i - b)_+^2] \le \frac{2}{3}\sum_i s_i^2$. If two $s_i$ are nonnegative, then no $s_i$ exceeds $b$, and the square of their sum is at most twice the sum of their squares. If two $s_i$ are nonpositive, say $-u, -v \le 0$ with third entry $w = u + v \le 2b$, then $(w - b)_+^2 \le w^2/4$ and $2w^2 - u^2 - v^2 \ge w^2$, yielding the claim after multiplying by $3$. Thus the sum of truncated squares at $h$ is at most $6h^2 \|p - p_*\|^2$, and substitution into $C_h$ proves \eqref{eq:A1} for $h \le 1/3$. For $1/3 < h \le 1/2$, the two truncated squares together are bounded above by $(h - p)^2$ with equality at $p = b$, giving $C_h(p) \le (\frac{1}{2h} - 1)p^2$ with equality at $p = b$; using $\sum p_i^2 = 1/3 + \|p - p_*\|^2$ proves the remaining case.
+For $0 < h \le b = 1/3$, we have $(h - p)_+ \le 3h(b - p)_+$ and $(h - (1 - p))_+ \le 3h(p - 2b)_+$. Writing $s_i = p_i - b$ ($\sum s_i = 0$), it suffices to show $\sum_i [(-s_i)_+^2 + (s_i - b)_+^2] \le \frac{2}{3}\sum_i s_i^2$. If two $s_i$ are nonnegative, then no $s_i$ exceeds $b$, and the square of their sum is at most twice the sum of their squares. If two $s_i$ are nonpositive, say $-u, -v \le 0$ with third entry $w = u + v \le 2b$, then $(w - b)_+^2 \le w^2/4$ and $2w^2 - u^2 - v^2 - 3(w - b)_+^2 \ge w^2 - \frac{3}{4}w^2 \ge 0$, proving the claim. Thus the sum of truncated squares at $h$ is at most $6h^2 \|p - p_*\|^2$, and substitution into $C_h$ proves \eqref{eq:A1} for $h \le 1/3$. For $1/3 < h \le 1/2$, the two truncated squares together are bounded above by $(h - p)^2$ with equality at $p = b$, giving $C_h(p) \le (\frac{1}{2h} - 1)p^2$ with equality at $p = b$; using $\sum p_i^2 = 1/3 + \|p - p_*\|^2$ proves the remaining case.
 
 Writing the even decreasing kernel $k_a$ as a mixture of uniform bands $[-h, h]$ with mixing density $-2h k_a'(h)\,dh$ plus a uniform-circle atom of mass $k_a(1/2)$ (which contributes zero to centered interactions) and integrating \eqref{eq:A1} yields \eqref{eq:ang-quad} for $(u_0, V_D)$, where
 \begin{equation}\label{eq:A2}
@@ -692,7 +748,7 @@ Let $g(v)$ be even, $2$-periodic, nonnegative, and decreasing on $[0,1]$, and wr
   T_g = \int_0^{2/3} (1 + 3v/2)\,g(v)\,dv, \qquad
   W_g = \frac{1}{2}\int_0^{2/3} (1 - 3v)\,g(v)\,dv.
 \]
-We claim $\sum_i L_g(p_i, q_i) - 3L_g(b,b) \le T_g z \cdot w - W_g(\|z\|^2 + \|w\|^2)$. Pairing $v$ with $2/3 - v$ gives $W_g \ge 0$; substituting $v = 2/3 + 3t^2/4$ on $[2/3, 1]$ shows $T_g \ge \int_0^1 g$; and $T_g - 2W_g = \frac{9}{2}\int_0^{2/3} t g(t)\,dt \ge g(2/3)$. Consider the scalar residual $F(s,t) = L_g(s,t) - T_g st - W_g[s(1-s) + t(1-t)]$ on $[0,1]^2$. These bounds ensure $F \le 0$ on $\partial([0,1]^2)$. Along lines of constant $s + t$, the derivative in $u = s - t > 0$ has the sign of $T_g + 2W_g - u^{-1}\int_0^u g$, which increases with $u$, so the maximum lies on the diagonal $s = t$ or the boundary. On the diagonal, $f(s) = F(s,s)$ satisfies $f(b) = f'(b) = 0$ and $f''(s) = 2[g(2s) - T_g + 2W_g]$, whose concavity interval is symmetric about $1/2$ and contains $b$. Concavity there and convexity on the outer intervals yield $f \le 0$, and summing over the three colors establishes the homogeneous bound (which gives $(T, P)$ via integration by parts $W_g = aP$).
+We claim $\sum_i L_g(p_i, q_i) - 3L_g(b,b) \le T_g z \cdot w - W_g(\|z\|^2 + \|w\|^2)$. Pairing $v$ with $2/3 - v$ gives $W_g \ge 0$; substituting $v = 2/3 + 3t^2/4$ for $t \in [0,2/3]$ (where $2/3 + 3t^2/4 \ge t$) shows $T_g \ge \int_0^1 g$; and $T_g - 2W_g = \frac{9}{2}\int_0^{2/3} t g(t)\,dt \ge g(2/3)$. Consider the scalar residual $F(s,t) = L_g(s,t) - T_g st - W_g[s(1-s) + t(1-t)]$ on $[0,1]^2$. These bounds ensure $F \le 0$ on $\partial([0,1]^2)$. Along lines of constant $s + t$, the derivative in $u = s - t > 0$ has the sign of $T_g + 2W_g - u^{-1}\int_0^u g$, which increases with $u$, so the maximum lies on the diagonal $s = t$ or the boundary. On the diagonal, $f(s) = F(s,s)$ satisfies $f(b) = f'(b) = 0$ (since $L_g(b,b) = T_g b^2 + 2W_g b(1-b)$) and $f''(s) = 2[g(2s) - T_g + 2W_g]$, whose concavity interval is symmetric about $1/2$ and contains $b$. Concavity there and convexity on the outer intervals yield $f \le 0$, and summing over the three colors establishes the homogeneous bound (which gives $(T, P)$ via integration by parts $W_g = aP$).
 
 Next, we verify that every probability triple $m = (m_1, m_2, m_3)$ satisfies
 \begin{equation}\label{eq:A3}
@@ -717,7 +773,7 @@ Take $D = (u_0, V_D)$ everywhere and set $s = 1/16$, $\kappa_s = s^2/(1 - s^2)$.
 \[
   \langle f, K_\rho f \rangle_{L^2(\nu)} \le (\rho/s)^2 \langle f, (K_s - 1) f \rangle_{L^2(\nu)}.
 \]
-The signed density $c(h)$ in \eqref{eq:A2} integrates to more than $0.03$ on $[0, 1/6]$ and has nonnegative integral on $[1/6, 1/2]$ with its positive mass at larger values of $\cos(2\pi h)$, giving $V_D(a) \ge (3/100)e^{-a/2}$. Completing the square in $j_\rho(x)$ and discarding $e^{\rho xy/d} \ge 1$ gives $j_\rho(x) \ge (3/100)\sqrt{\pi}\,\rho\,e^{-\kappa_s x^2}$. By weighted Cauchy--Schwarz on the Laguerre expansion, the Rayleigh quotient is bounded above by $(\rho/s)^2 \int (K_s(x,x) - 1)/J_\rho(x)\,d\nu(x)$. Evaluating the diagonal integral via the Parseval--semigroup identity yields, uniformly for $0 < \rho \le 1/16$,
+The signed density $c(h)$ in \eqref{eq:A2} integrates to more than $0.03$ on $[0, 1/6]$ and has nonnegative integral on $[1/6, 1/2]$ with its positive mass at larger values of $\cos(2\pi h)$, giving $V_D(a) \ge (3/100)e^{-a/2}$. Completing the square in $j_\rho(x)$ and discarding $e^{\rho xy/d} \ge 1$ gives $j_\rho(x) \ge (3/100)\sqrt{\pi}\,\rho\,e^{-\kappa_s x^2}$. By weighted Cauchy--Schwarz on the Laguerre expansion, the Rayleigh quotient $\langle f, K_\rho f \rangle_{L^2(\nu)} / \int_0^\infty J_\rho(x) f(x)^2\,d\nu(x)$ is bounded above by $(\rho/s)^2 \int_0^\infty (K_s(x,x) - 1)/J_\rho(x)\,d\nu(x)$. Evaluating the diagonal integral via the Parseval--semigroup identity yields, uniformly for $0 < \rho \le 1/16$,
 \[
   \frac{1}{(3/100)s}\left[\frac{1}{\sqrt{1 - s^2}} \int_0^1 \frac{dv}{\sqrt{1 - 2s\cos(\pi v)}} - \frac{1}{\sqrt{1 - \kappa_s}}\right] < 1.578,
 \]
@@ -754,8 +810,8 @@ The higher-order spectral verifier \texttt{smooth.cpp} certifies each fixed corr
   \]
   Setting $\eta = 5\max_{\mathrm{nodes}}|j_T m_0^2 - 1| + 10^{-7} < 1/2$ and $m = m_0/\sqrt{1-\eta}$ (checking $0 < m \le 32$) certifies $m^2 j \ge 1$ and complex modulus $< 170$.
   \item \emph{Kernel $B_m$ and compression.} On the same disks, writing $\xi = \RePart x$, the scaled joint kernel has modulus at most $16$ and the centered kernel at most $30$, giving $|B_m| \le 2 \cdot 30 \cdot 170 \cdot 32$. Total quadrature error for $H^2$ on $[0,24]^2$ is below $2 \times 10^{-6}$, padded together with $10^{-16}$ for the exterior. Compression entries on $[0,6]^2$ carry allowances $10^{-13}$ (off-diagonal blocks) and $10^{-12}$ (diagonal costs).
-  \item \emph{Spectral deflation.} Compressing $B_m$ to the $96$ orthonormal step indicators $4\,\1_{[i/16,(i+1)/16)}$ on $[0,6]$ produces certified Ritz lower bounds $s_i^\pm$ (verified via interval Gram matrices and Gershgorin disks with dot-product padding $10^{-11}$, never trusting floating-point eigensolvers). Subtracting $\sum_{i \ge 2}(s_i^+)^2 + \sum_i (s_i^-)^2$ from $H^2$ bounds $\lambda_1^2$.
-  \item \emph{Temple residual bound.} Using a piecewise-constant or piecewise-affine trial vector $f$ (verified to satisfy $0.99 < \|f\|^2 < 1.01$, $|f| < 5$ on real panels, $|f(z)| < 40$ on complex disks, and $|t| < 3$), the verifier encloses $q = \langle f, B_m f \rangle / \|f\|^2$ and $v = \|(B_m - t)f\|^2 / \|f\|^2$ (allowances $10^{-12}$ and $10^{-5}$ before normalization, plus exterior tails). Whenever $q_- > \beta := \sqrt{H^2 - q_-^2}$, all secondary spectral values lie at most $\beta$, and integrating $(\lambda_1 - \lambda)(\lambda - \beta) \le 0$ against the spectral measure of $f$ yields the rigorous upper bound $\lambda_1 \le q_+ + v_+ / (q_- - \beta)$.
+  \item \emph{Spectral deflation.} Compressing $B_m$ to the $96$ orthonormal step indicators $4\,\1_{[i/16,(i+1)/16)}$ on $[0,6]$ produces certified Ritz lower bounds $s_i^\pm$ on the positive eigenvalues of $\pm B_m$ (verified via interval Gram matrices and Gershgorin disks with dot-product padding $10^{-11}$, never trusting floating-point eigensolvers). Subtracting $\sum_{i \ge 2}(s_i^+)^2 + \sum_i (s_i^-)^2$ from $H^2$ bounds $\lambda_1^2$.
+  \item \emph{Temple residual bound.} Using a piecewise-constant or piecewise-affine trial vector $f$ (verified to satisfy $0.99 < \|f\|^2 < 1.01$, $|f| < 5$ on real panels, $|f(z)| < 40$ on complex disks, and $|t| < 3$), the verifier encloses $q = \langle f, B_m f \rangle / \|f\|^2$ and $v = \|(B_m - t)f\|^2 / \|f\|^2$ (allowances $10^{-12}$ and $10^{-5}$ before normalization, plus exterior tails). Whenever $q_- > \beta := \sqrt{H^2 - q_-^2}$, every secondary eigenvalue $\lambda \ne \lambda_1$ satisfies $|\lambda| \le \sqrt{H^2 - \lambda_1^2} \le \beta$, and integrating $(\lambda_1 - \lambda)(\lambda - \beta) \le 0$ against the spectral measure of $f$ together with $\|(B_m - q)f\|^2 \le \|(B_m - t)f\|^2$ yields the rigorous upper bound $\lambda_1 \le q_+ + v_+ / (q_- - \beta)$.
 \end{enumerate}
 
 \section{A universal reverse witness for quadratic majorants}\label{ap:reverse}
@@ -776,25 +832,26 @@ The verifier \texttt{universal\_gauss.cpp} bounds \eqref{eq:C1} from below by de
 \section*{Verification records and reproducibility}
 
 The companion verification archive (deposited alongside this preprint on Zenodo and GitHub) contains all source files, precomputed angular tables, interval replay logs, HJB scripts, and Lean~4 certificates across the subdirectories \texttt{half/}, \texttt{continuation/}, \texttt{endpoint/}, \texttt{joint/}, and \texttt{joint/hjb/}.
-\begin{itemize}
-  \item \emph{Interval certificates.} Running \texttt{python3 -B audit.py -{}-replay -{}-workers 3} and \texttt{python3 -B audit\_reverse.py} inside \texttt{continuation/} rebuilds and verifies all $743$ positive boxes (maximum discrepancy $< 2.221 \times 10^{-15}$, with the four precomputed binary tables identified by the checksums in \texttt{INPUTS.sha256}) and the universal reverse witnesses. The endpoint perimeter enclosures are reproduced by \texttt{endpoint/perimeter.py}, and the thin-annulus series enclosures by \texttt{python3 -B joint/check.py} (requiring only \texttt{mpmath}).
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \emph{Interval certificates.} Running \texttt{python3 -B audit.py -{}-replay -{}-workers 3} and \texttt{python3 -B audit\_reverse.py} inside \texttt{continuation/} rebuilds and verifies all $743$ positive boxes (maximum discrepancy $< 2.221 \times 10^{-15}$, with the precomputed tables and trial inputs identified by the checksums in \texttt{INPUTS.sha256}) and the universal reverse witnesses. The endpoint perimeter enclosures are reproduced by \texttt{endpoint/perimeter.py}, and the thin-annulus series enclosures by \texttt{python3 -B joint/check.py} (requiring only \texttt{mpmath}).
   \item \emph{First-moment Bellman barrier certificates.} Within \texttt{joint/hjb/}, the scripts \texttt{strict\_gap.py} and \texttt{box\_gain.py} reproduce the outward-rounded interval proofs of Theorem~\ref{t:hjb} and Remark~\ref{rem:hjb} (logged in \texttt{strict-gap.txt} and \texttt{box-gain.txt}). The diagnostic numerical HJB values in Table~\ref{tab:hjb} are reproduced by compiling \texttt{fans.cpp} and running \texttt{solve.py} and \texttt{evaluate\_feedback.py}, writing \texttt{convergence.csv} and \texttt{fixed-policy.csv}.
-  \item \emph{Lean~4 certificates.} Four standalone Lean~4 modules kernel-check core algebraic and spectral lemmas using exclusively Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with no \texttt{sorry}:
-  \begin{itemize}
-    \item \texttt{SmallBandwidth.lean} (finite-band inequality \eqref{eq:A1});
-    \item \texttt{FirstMode.lean} (simplex trigonometric bound \eqref{eq:A3});
-    \item \texttt{AngularObstruction.lean} (missing-color overlap identity);
-    \item \texttt{SpectralResidual.lean} (Temple's spectral residual bound).
-  \end{itemize}
-  The numerical interval quadratures, the first-moment Bellman interval integrals, and the cited dimension-reduction and weak-existence theorems are verified outside Lean.
+  \item \emph{Lean~4 certificates.} Four standalone Lean~4 modules kernel-check core algebraic and spectral lemmas using exclusively Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with no \texttt{sorry}:\\[2pt]
+  {\small\begin{tabular}{@{}l@{\enspace}l@{\quad}l@{\enspace}l@{}}
+    \texttt{SmallBandwidth.lean} & bound \eqref{eq:A1} &
+    \texttt{AngularObstruction.lean} & missing-color overlap \\
+    \texttt{FirstMode.lean} & bound \eqref{eq:A3} &
+    \texttt{SpectralResidual.lean} & Temple residual bound
+  \end{tabular}}\\[2pt]
+  Numerical interval quadratures, first-moment Bellman interval integrals, and the cited dimension-reduction and weak-existence theorems are verified outside Lean.
 \end{itemize}
 
 \section*{Author contributions and use of AI}
 
 Peiwei Wu and Qian Peng selected the intermediate positive-correlation three-cell problem, directed the investigation of the radial--angular reach, the fragmentation-deficit obstructions, and the first-moment Bellman barrier, and reviewed parts of the mathematical argument and the exposition. Codex assisted with deriving the analytical inequalities, implementing and replaying the interval verifiers, HJB solvers, and Lean~4 lemma checks, checking the literature, and drafting the manuscript. Google Gemini assisted with verification review, strategic diagnostics, figures, and typesetting.
 
-{\raggedright
+{\small\raggedright
 \begin{thebibliography}{14}
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
 
 \bibitem{B}
 A.~Baernstein~II,
